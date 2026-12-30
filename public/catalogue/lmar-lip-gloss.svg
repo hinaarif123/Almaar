@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="LMAR Lip Gloss studio placeholder">
+  <rect width="800" height="1000" fill="#F6EBDD"/>
+  <rect x="36" y="36" width="728" height="928" fill="none" stroke="#C6A15B" stroke-width="1.5"/>
+  <ellipse cx="400" cy="830" rx="150" ry="18" fill="#4B0719" opacity="0.08"/>
+  <text x="400" y="128" text-anchor="middle" fill="#4B0719" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="12">LMAR</text>
+  <rect x="330" y="168" width="140" height="92" rx="8" fill="#4B0719"/>
+  <rect x="348" y="196" width="104" height="6" fill="#C6A15B"/>
+  <rect x="330" y="248" width="140" height="500" rx="70" fill="#FFFDFC" stroke="#C6A15B" stroke-width="3"/>
+  <clipPath id="window">
+    <rect x="368" y="360" width="64" height="280" rx="32"/>
+  </clipPath>
+  <g clip-path="url(#window)">
+    <rect x="368" y="360" width="64" height="70" fill="#D9A58F"/>
+    <rect x="368" y="430" width="64" height="70" fill="#D77C91"/>
+    <rect x="368" y="500" width="64" height="70" fill="#A94D68"/>
+    <rect x="368" y="570" width="64" height="70" fill="#E6A184"/>
+  </g>
+  <text x="400" y="890" text-anchor="middle" fill="#4B0719" font-family="Georgia, 'Times New Roman', serif" font-size="16" letter-spacing="6">LIP GLOSS</text>
+  <text x="400" y="918" text-anchor="middle" fill="#751D37" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="3">STUDIO PLACEHOLDER</text>
+</svg>

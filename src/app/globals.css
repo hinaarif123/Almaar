@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-burgundy: #4b0719;
+  --color-wine: #751d37;
+  --color-ivory: #f6ebdd;
+  --color-gold: #c6a15b;
+  --color-rose: #d9a0a2;
+  --color-paper: #fffdfc;
+  --color-charcoal: #282326;
+  --color-line: #e6d8c8;
+  --font-sans: var(--font-manrope), "Manrope", sans-serif;
+  --font-display: var(--font-display), "Cormorant Garamond", serif;
+  --font-pashto: var(--font-pashto), "Noto Naskh Arabic", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #4b0719;
+  color: #f6ebdd;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-pashto {
+  font-family: var(--font-pashto);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #c6a15b;
+  outline-offset: 2px;
 }

@@ -1,0 +1,9 @@
+variant_key,product_key,variant_name,shade_name,shade_hex,sku,price_override,stock_qty,low_stock_threshold,is_active
+lg-spogmai,lmar-lip-gloss,Spogmai,Moonlight Nude,#D9A58F,LMR-LG-SPO,,25,5,True
+lg-meena,lmar-lip-gloss,Meena,Love Pink,#D77C91,LMR-LG-MEE,,25,5,True
+lg-gul,lmar-lip-gloss,Gul,Rose Bloom,#A94D68,LMR-LG-GUL,,25,5,True
+lg-khaista,lmar-lip-gloss,Khaista,Soft Peach,#E6A184,LMR-LG-KHA,,25,5,True
+ll-sandstone,lmar-lip-liner,Sandstone Nude,Warm Nude Brown,#9A6654,LMR-LL-SAN,,25,5,True
+ll-rosewood,lmar-lip-liner,Rosewood,Rose Brown,#98605F,LMR-LL-ROS,,25,5,True
+ll-mauve,lmar-lip-liner,Mauve Muse,Muted Mauve,#936477,LMR-LL-MAU,,25,5,True
+ll-berry,lmar-lip-liner,Deep Berry,Deep Berry,#68263F,LMR-LL-BER,,25,5,True
