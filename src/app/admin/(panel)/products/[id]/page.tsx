@@ -51,14 +51,14 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         <form action={uploadProductImage} className="mt-4 flex flex-wrap items-center gap-3">
           <input type="hidden" name="productId" value={id} />
           <input name="file" type="file" accept="image/jpeg,image/png,image/webp" required />
-          <input name="alt" placeholder="Alt text" className="rounded-full border border-line bg-paper px-4 py-2 text-sm" />
+          <input name="alt" placeholder="Alt text" className="glass-input rounded-full px-4 py-2 text-sm" />
           <Button type="submit" variant="outline">Upload</Button>
         </form>
         <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
           {images.map((image) => {
             const src = storagePublicUrl("product-media", String(image.storage_path));
             return (
-              <figure key={String(image.id)} className="border border-line bg-paper p-2">
+              <figure key={String(image.id)} className="glass rounded-[1.15rem] p-2">
                 {src ? <img src={src} alt={String(image.alt_text ?? "")} className="aspect-square w-full object-cover" /> : null}
                 <div className="mt-2 flex justify-between text-xs">
                   <form action={async () => { "use server"; await makePrimaryImage(String(image.id), id); }}>

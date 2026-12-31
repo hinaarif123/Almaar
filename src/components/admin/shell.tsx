@@ -21,8 +21,8 @@ const links = [
 export function AdminShell({ email, children }: { email: string; children: React.ReactNode }) {
   const pathname = usePathname();
   return (
-    <div className="min-h-screen bg-ivory md:grid md:grid-cols-[240px_1fr]">
-      <aside className="bg-burgundy text-ivory md:min-h-screen">
+    <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">
+      <aside className="bg-burgundy text-ivory md:m-3 md:rounded-[1.75rem] md:min-h-[calc(100vh-1.5rem)]">
         <div className="px-5 py-6">
           <p className="font-display text-3xl tracking-[0.18em]">LMAR</p>
           <p className="mt-1 text-[10px] tracking-[0.28em] text-rose">ADMIN</p>
@@ -42,7 +42,9 @@ export function AdminShell({ email, children }: { email: string; children: React
           <button className="mt-3 text-xs tracking-[0.16em] uppercase" type="submit">Sign out</button>
         </form>
       </aside>
-      <div className="px-5 py-8 md:px-8">{children}</div>
+      <div className="px-5 py-8 md:px-8">
+        <div className="glass rounded-[1.75rem] p-5 md:p-8">{children}</div>
+      </div>
     </div>
   );
 }

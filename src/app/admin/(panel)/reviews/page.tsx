@@ -17,7 +17,7 @@ export default async function ReviewsPage() {
         {reviews.map((review) => {
           const product = Array.isArray(review.product) ? review.product[0] : review.product;
           return (
-            <article key={String(review.id)} className="border border-line bg-paper p-4">
+            <article key={String(review.id)} className="glass rounded-[1.35rem] p-4">
               <p className="text-xs tracking-[0.14em] uppercase">{product && typeof product === "object" && "name" in product ? String(product.name) : "Product"} · {String(review.rating)} / 5 · {review.is_published ? "Published" : "Hidden"}</p>
               <p className="mt-2 text-sm">{String(review.body)}</p>
               <p className="mt-2 text-xs text-charcoal/60">{String(review.customer_name)} · {formatDateTime(String(review.created_at), settings?.timezone)}</p>

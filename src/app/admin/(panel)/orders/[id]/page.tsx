@@ -62,7 +62,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           </ol>
         </section>
       </div>
-      <aside className="h-fit border border-line bg-paper p-5">
+      <aside className="glass h-fit rounded-[1.35rem] p-5">
         <h2 className="font-display text-3xl">Update</h2>
         <div className="mt-4">
           <OrderManager

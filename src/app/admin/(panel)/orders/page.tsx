@@ -33,8 +33,8 @@ export default async function OrdersPage({
     <div>
       <h1 className="font-display text-5xl">Orders</h1>
       <form className="mt-6 flex flex-wrap gap-3" action="/admin/orders">
-        <input name="q" defaultValue={read("q")} placeholder="Order, name or phone" className="rounded-full border border-line bg-paper px-4 py-2 text-sm" />
-        <select name="status" defaultValue={read("status")} className="rounded-full border border-line bg-paper px-4 py-2 text-sm" aria-label="Status">
+        <input name="q" defaultValue={read("q")} placeholder="Order, name or phone" className="glass-input rounded-full px-4 py-2 text-sm" />
+        <select name="status" defaultValue={read("status")} className="glass-input rounded-full px-4 py-2 text-sm" aria-label="Status">
           <option value="">All statuses</option>
           {ORDER_STATUSES.map((status) => <option key={status} value={status}>{ORDER_STATUS_LABELS[status]}</option>)}
         </select>

@@ -19,7 +19,7 @@ export function Kpi({
 }) {
   const shown = money != null ? formatMoney(money, currency) : value;
   return (
-    <article className="border border-line bg-paper p-4">
+    <article className="glass rounded-[1.35rem] p-4">
       <p className="text-[11px] tracking-[0.16em] text-charcoal/50 uppercase">{label}</p>
       <p className="mt-2 font-display text-3xl">{shown}</p>
       {current != null && previous != null ? <p className="mt-2 text-xs text-charcoal/60">{formatDelta(current, previous)}</p> : null}

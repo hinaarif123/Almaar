@@ -19,8 +19,8 @@ export function RangeFilter({ base, active }: { base: string; active: string }) 
       </div>
       <form className="flex flex-wrap items-end gap-2" action={base}>
         <input type="hidden" name="range" value="custom" />
-        <label className="text-xs uppercase">From<input type="date" name="from" className="mt-1 block rounded-full border border-line bg-paper px-3 py-2" required /></label>
-        <label className="text-xs uppercase">To<input type="date" name="to" className="mt-1 block rounded-full border border-line bg-paper px-3 py-2" required /></label>
+        <label className="text-xs uppercase">From<input type="date" name="from" className="glass-input mt-1 block rounded-full px-3 py-2" required /></label>
+        <label className="text-xs uppercase">To<input type="date" name="to" className="glass-input mt-1 block rounded-full px-3 py-2" required /></label>
         <button className="rounded-full border border-burgundy px-3 py-2 text-xs tracking-[0.12em] uppercase" type="submit">Apply</button>
       </form>
     </div>

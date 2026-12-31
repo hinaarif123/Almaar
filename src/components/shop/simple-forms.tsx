@@ -19,7 +19,7 @@ export function NewsletterForm() {
   return (
     <form action={action} className="mt-6 flex flex-col gap-3 sm:flex-row">
       <input className="hidden" name="company" tabIndex={-1} autoComplete="off" />
-      <Input name="email" type="email" required placeholder="Email address" aria-label="Email address" className="bg-transparent text-ivory placeholder:text-ivory/40" />
+      <input name="email" type="email" required placeholder="Email address" aria-label="Email address" className="glass-dark w-full rounded-2xl px-4 py-3 text-sm text-ivory outline-none placeholder:text-ivory/40" />
       <Button type="submit" variant="ivory" disabled={pending}>{pending ? "Joining…" : "Join"}</Button>
       <div className="sm:basis-full"><Note state={state} /></div>
     </form>
@@ -46,14 +46,14 @@ export function ContactForm() {
 export function ReviewForm({ productId }: { productId: string }) {
   const [state, action, pending] = useActionState(submitReview, { ok: true, message: "" });
   return (
-    <form action={action} className="mt-8 space-y-4 border-t border-line pt-8">
+    <form action={action} className="space-y-4">
       <input type="hidden" name="productId" value={productId} />
       <input className="hidden" name="company" tabIndex={-1} autoComplete="off" />
       <h3 className="font-display text-3xl">Leave a review</h3>
       <div><Label htmlFor="customerName">Name</Label><Input id="customerName" name="customerName" required /></div>
       <div>
         <Label htmlFor="rating">Rating</Label>
-        <select id="rating" name="rating" className="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm" defaultValue="5">
+        <select id="rating" name="rating" className="glass-input w-full rounded-2xl px-4 py-3 text-sm" defaultValue="5">
           {[5, 4, 3, 2, 1].map((rating) => <option key={rating} value={rating}>{rating}</option>)}
         </select>
       </div>
@@ -91,7 +91,7 @@ export function TrackForm() {
       </form>
       <div className="mt-4"><Note state={state} /></div>
       {result?.order_number ? (
-        <div className="mt-8 border border-line bg-paper p-6">
+        <div className="glass mt-8 rounded-[1.75rem] p-6">
           <p className="text-xs tracking-[0.18em] uppercase">{result.order_number}</p>
           <h2 className="mt-2 font-display text-4xl">{ORDER_STATUS_LABELS[result.status ?? "pending_confirmation"]}</h2>
           <p className="mt-2 text-sm">{formatMoney(result.total, result.currency)} · {formatDateTime(result.created_at, result.timezone)}</p>

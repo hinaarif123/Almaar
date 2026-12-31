@@ -18,7 +18,7 @@ export default async function MessagesPage() {
         <h1 className="font-display text-5xl">Messages</h1>
         <div className="mt-6 space-y-4">
           {((messages ?? []) as Array<Record<string, unknown>>).map((message) => (
-            <article key={String(message.id)} className="border border-line bg-paper p-4 text-sm">
+            <article key={String(message.id)} className="glass rounded-[1.35rem] p-4 text-sm">
               <p>{String(message.full_name)} · {message.email ? String(message.email) : ""} · {message.phone ? String(message.phone) : ""}</p>
               <p className="mt-2 leading-6">{String(message.message)}</p>
               <p className="mt-2 text-xs text-charcoal/60">{formatDateTime(String(message.created_at), settings?.timezone)} · {message.is_read ? "Read" : "New"}</p>

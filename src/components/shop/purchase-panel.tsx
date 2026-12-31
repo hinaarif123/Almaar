@@ -39,7 +39,7 @@ export function PurchasePanel({
   const max = Math.min(10, shade?.quantity ?? 0);
 
   return (
-    <form action={action}>
+    <form action={action} className="glass rounded-[1.75rem] p-6 sm:p-8">
       <input type="hidden" name="variantId" value={shade?.id ?? ""} />
       <input type="hidden" name="quantity" value={quantity} />
       <p className="text-xs tracking-[0.22em] text-charcoal/50 uppercase">{product.categoryName}</p>
@@ -63,7 +63,7 @@ export function PurchasePanel({
                 setShadeId(item.id);
                 setQuantity(1);
               }}
-              className={`flex items-center gap-2 rounded-full border px-2 py-1 pr-3 text-left text-xs ${item.id === shade?.id ? "border-burgundy" : "border-line"} ${item.quantity < 1 ? "opacity-60" : ""}`}
+              className={`glass-input flex items-center gap-2 rounded-full px-2 py-1 pr-3 text-left text-xs ${item.id === shade?.id ? "border-burgundy" : ""} ${item.quantity < 1 ? "opacity-60" : ""}`}
             >
               <span className="h-8 w-8 rounded-full border border-charcoal/10" style={{ background: item.shadeHex }} />
               <span>
@@ -80,7 +80,7 @@ export function PurchasePanel({
       </div>
       <div className="mt-6 flex items-center gap-4">
         <p className="text-xs tracking-[0.18em] uppercase">Quantity</p>
-        <div className="flex items-center border border-line">
+        <div className="glass-input flex items-center rounded-full">
           <button type="button" className="h-10 w-10" onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Decrease quantity">–</button>
           <span className="w-8 text-center text-sm">{quantity}</span>
           <button type="button" className="h-10 w-10" onClick={() => setQuantity((value) => Math.min(max || 1, value + 1))} aria-label="Increase quantity">+</button>

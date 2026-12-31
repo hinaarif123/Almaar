@@ -16,7 +16,7 @@ export function CardActions({
 }) {
   const [state, action] = useActionState(addToCart, { ok: true, message: "" });
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-2">
+    <div className="mt-4 flex flex-wrap items-center gap-2 px-1 pb-1">
       <Button asChild variant="outline" size="sm">
         <Link href={`/shop/${slug}`}>View Product</Link>
       </Button>

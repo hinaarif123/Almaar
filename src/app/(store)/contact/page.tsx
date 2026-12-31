@@ -17,7 +17,9 @@ export default async function ContactPage() {
           {!settings?.contactEmail && !settings?.contactPhone ? <p>Phone and email are added from the admin settings.</p> : null}
         </div>
       </div>
-      <ContactForm />
+      <div className="glass rounded-[1.75rem] p-6">
+        <ContactForm />
+      </div>
     </div>
   );
 }

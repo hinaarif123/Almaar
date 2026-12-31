@@ -8,7 +8,7 @@ import { Input, Label } from "@/components/ui/field";
 export default function ResetPage() {
   const [state, action, pending] = useActionState(updatePassword, { ok: true, message: "" });
   return (
-    <div className="mx-auto max-w-md px-5 py-20">
+    <div className="glass mx-auto my-16 max-w-md rounded-[2rem] px-6 py-10">
       <h1 className="font-display text-5xl">Choose a new password</h1>
       <form action={action} className="mt-8 space-y-4">
         <div><Label htmlFor="password">New password</Label><Input id="password" name="password" type="password" minLength={12} required /></div>

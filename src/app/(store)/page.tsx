@@ -37,7 +37,7 @@ export default async function HomePage() {
               <Link href="/shop">Shop Now</Link>
             </Button>
           </div>
-          <figure className="mx-auto w-full max-w-md">
+          <figure className="glass-dark mx-auto w-full max-w-md rounded-[2rem] p-3">
             <Image
               src="/brand/heritage-logo.png"
               alt="LMAR Beauty mark: a woman in a burgundy embroidered veil, a gold sun, and the line Heritage in Every Glow."
@@ -46,7 +46,7 @@ export default async function HomePage() {
               preload
               fetchPriority="high"
               sizes="(max-width: 768px) 100vw, 420px"
-              className="h-auto w-full border border-gold/50"
+              className="h-auto w-full rounded-[1.5rem]"
             />
           </figure>
         </div>
@@ -73,10 +73,10 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="border-y border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
+      <section className="py-10">
+        <div className="glass mx-auto grid max-w-6xl items-center gap-10 rounded-[2rem] px-5 py-12 md:grid-cols-2 md:px-10">
           <figure>
-            <div className="relative aspect-[4/3] overflow-hidden">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
               <Image
                 src="/brand/swat-diamonds.jpg"
                 alt="Close study of nested diamonds stitched in ivory and gold on burgundy cloth."
@@ -117,7 +117,7 @@ export default async function HomePage() {
             <Link href="/story">Read the story</Link>
           </Button>
         </Frame>
-        <div className="relative min-h-80 overflow-hidden bg-wine text-ivory">
+        <div className="relative min-h-80 overflow-hidden rounded-[1.75rem] bg-wine text-ivory">
           <Embroidery className="absolute inset-0 text-rose/70 opacity-30" />
           <div className="relative flex h-full min-h-80 flex-col justify-end p-8">
             <p className="text-xs tracking-[0.22em] text-rose">THE HOUSE</p>
@@ -141,7 +141,7 @@ export default async function HomePage() {
               width={1536}
               height={1024}
               sizes="(max-width: 768px) 100vw, 960px"
-              className="h-auto w-full border border-gold/40"
+              className="glass h-auto w-full rounded-[1.75rem] p-2"
             />
             <figcaption className="mt-3 text-xs leading-5 text-charcoal/55">
               Packaging direction for the gloss. Shade names, prices and stock on the shop come from the catalogue.
@@ -152,8 +152,8 @@ export default async function HomePage() {
 
       <PatternRule />
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-20">
+      <section className="py-6">
+        <div className="glass mx-auto max-w-6xl rounded-[2rem] px-5 py-16 md:px-10">
           <p className="text-xs tracking-[0.22em] uppercase">Best sellers</p>
           <h2 className="mt-2 font-display text-5xl">Worn most often</h2>
           {bestSellers.length === 0 ? (
@@ -166,8 +166,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-paper/60">
-        <div className="mx-auto max-w-6xl px-5 py-20">
+      <section className="py-6">
+        <div className="mx-auto max-w-6xl px-5 py-16">
           <p className="text-xs tracking-[0.22em] uppercase">Reviews</p>
           <h2 className="mt-2 font-display text-5xl">From the people who wear it</h2>
           {reviews.length === 0 ? (
@@ -175,7 +175,7 @@ export default async function HomePage() {
           ) : (
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {reviews.map((review) => (
-                <blockquote key={review.id} className="border border-line bg-paper p-6">
+                <blockquote key={review.id} className="glass rounded-[1.5rem] p-6">
                   <p className="text-gold">{"●".repeat(review.rating)}</p>
                   <p className="mt-4 text-sm leading-7">{review.body}</p>
                   <footer className="mt-4 text-xs tracking-[0.14em] uppercase">{review.customerName} · {formatDateTime(review.createdAt, settings?.timezone)}</footer>
@@ -195,7 +195,7 @@ export default async function HomePage() {
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
           {["#4B0719", "#F6EBDD", "#751D37", "#C6A15B"].map((color) => (
-            <div key={color} className="relative aspect-square" style={{ background: color }}>
+            <div key={color} className="relative aspect-square overflow-hidden rounded-[1.35rem]" style={{ background: color }}>
               <Embroidery className={`absolute inset-0 ${color === "#F6EBDD" ? "text-burgundy/30" : "text-ivory/35"}`} />
             </div>
           ))}
@@ -211,9 +211,11 @@ export default async function HomePage() {
       <section className="relative bg-burgundy text-ivory">
         <Embroidery className="absolute inset-0 text-rose/70 opacity-20" />
         <div className="relative mx-auto max-w-3xl px-5 py-16 text-center">
-          <h2 className="font-display text-5xl">Notes from the house</h2>
-          <p className="mt-3 text-sm text-ivory/75">Occasional letters on new shades. No noise.</p>
-          <NewsletterForm />
+          <div className="glass-dark rounded-[2rem] px-6 py-10">
+            <h2 className="font-display text-5xl">Notes from the house</h2>
+            <p className="mt-3 text-sm text-ivory/75">Occasional letters on new shades. No noise.</p>
+            <NewsletterForm />
+          </div>
         </div>
       </section>
     </>

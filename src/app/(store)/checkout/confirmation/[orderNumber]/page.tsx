@@ -38,7 +38,7 @@ export default async function ConfirmationPage({
       <p className="mt-4 text-sm leading-7">
         Thank you, {data.full_name}. This order is {ORDER_STATUS_LABELS[data.status as OrderStatus]}. It is not treated as confirmed until the studio accepts it. Keep this page or the order number. We use your phone number if delivery details need a check. A confirmation email is not sent automatically.
       </p>
-      <div className="mt-8 border border-line bg-paper p-6">
+      <div className="glass mt-8 rounded-[1.75rem] p-6">
         <ul className="space-y-3 text-sm">
           {items.map((item, index) => (
             <li key={index} className="flex justify-between gap-4">

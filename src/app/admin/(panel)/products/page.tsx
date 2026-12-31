@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { archiveProduct, saveCategory } from "@/actions/admin";
+import { archiveProduct } from "@/actions/admin";
+import { CategoryForm } from "@/components/admin/category-form";
 import { LipDuoEditor } from "@/components/admin/lip-duo-editor";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/field";
 import { formatMoney } from "@/lib/format";
 import { requireAdmin } from "@/lib/auth";
 import { asNumber, one, unitPrice } from "@/lib/utils";
@@ -33,12 +33,7 @@ export default async function ProductsPage() {
         <h1 className="font-display text-5xl">Products</h1>
         <Button asChild><Link href="/admin/products/new">Add product</Link></Button>
       </div>
-      <form action={saveCategory} className="mt-6 grid gap-3 border border-line bg-paper p-4 md:grid-cols-4">
-        <Input name="name" placeholder="New category" required aria-label="Category name" />
-        <Input name="slug" placeholder="category-slug" required aria-label="Category slug" />
-        <Input name="description" placeholder="Description" aria-label="Category description" />
-        <Button type="submit" variant="outline">Add category</Button>
-      </form>
+      <CategoryForm />
       <div className="mt-6 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="text-[11px] tracking-[0.14em] uppercase"><tr><th className="py-2">Product</th><th>Category</th><th>From</th><th>Stock</th><th>Status</th><th></th></tr></thead>

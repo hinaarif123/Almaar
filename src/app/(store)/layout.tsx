@@ -9,7 +9,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   return (
     <div className="flex min-h-screen flex-col">
       {settings?.announcementEnabled && settings.announcementText ? (
-        <div className="bg-burgundy px-4 py-2 text-center text-[11px] tracking-[0.18em] text-ivory uppercase">
+        <div className="mx-3 mt-3 rounded-full bg-burgundy px-4 py-2 text-center text-[11px] tracking-[0.18em] text-ivory uppercase sm:mx-5">
           {settings.announcementText}
         </div>
       ) : null}

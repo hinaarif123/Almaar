@@ -29,7 +29,7 @@ export function AnalyticsCharts({ data, currency }: { data: Analytics; currency:
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <article className="border border-line bg-paper p-4">
+      <article className="glass rounded-[1.35rem] p-4">
         <h3 className="font-display text-2xl">Daily sales</h3>
         <p className="text-xs text-charcoal/50">Delivered revenue and orders placed.</p>
         {hasDaily ? (
@@ -47,7 +47,7 @@ export function AnalyticsCharts({ data, currency }: { data: Analytics; currency:
           </div>
         ) : <Empty label="No sales in this period." />}
       </article>
-      <article className="border border-line bg-paper p-4">
+      <article className="glass rounded-[1.35rem] p-4">
         <h3 className="font-display text-2xl">Monthly revenue</h3>
         <p className="text-xs text-charcoal/50">Delivered orders only.</p>
         {monthly.length ? (
@@ -64,7 +64,7 @@ export function AnalyticsCharts({ data, currency }: { data: Analytics; currency:
           </div>
         ) : <Empty label="No delivered revenue in this period." />}
       </article>
-      <article className="border border-line bg-paper p-4">
+      <article className="glass rounded-[1.35rem] p-4">
         <h3 className="font-display text-2xl">Best-selling products</h3>
         <p className="text-xs text-charcoal/50">Units from confirmed, processing, shipped and delivered orders.</p>
         {sellers.length ? (
@@ -80,7 +80,7 @@ export function AnalyticsCharts({ data, currency }: { data: Analytics; currency:
           </div>
         ) : <Empty label="No confirmed product sales in this period." />}
       </article>
-      <article className="border border-line bg-paper p-4">
+      <article className="glass rounded-[1.35rem] p-4">
         <h3 className="font-display text-2xl">Revenue by category</h3>
         {categories.length ? (
           <div className="mt-4 h-64">
@@ -95,7 +95,7 @@ export function AnalyticsCharts({ data, currency }: { data: Analytics; currency:
           </div>
         ) : <Empty label="No category revenue in this period." />}
       </article>
-      <article className="border border-line bg-paper p-4">
+      <article className="glass rounded-[1.35rem] p-4">
         <h3 className="font-display text-2xl">Order status</h3>
         {statuses.length ? (
           <ul className="mt-4 space-y-2 text-sm">
@@ -105,7 +105,7 @@ export function AnalyticsCharts({ data, currency }: { data: Analytics; currency:
           </ul>
         ) : <Empty label="No orders in this period." />}
       </article>
-      <article className="border border-line bg-paper p-4">
+      <article className="glass rounded-[1.35rem] p-4">
         <h3 className="font-display text-2xl">Top shades</h3>
         {shades.length ? (
           <ul className="mt-4 space-y-2 text-sm">

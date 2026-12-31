@@ -14,12 +14,12 @@ const links = [
 export async function Header() {
   const count = await cartCount();
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
-      <div className="mx-auto flex h-24 max-w-6xl items-center justify-between px-5">
+    <header className="sticky top-3 z-40 px-3 sm:px-5">
+      <div className="glass-nav relative mx-auto flex h-24 max-w-6xl items-center justify-between rounded-full px-4 sm:px-6">
         <MobileNav />
         <nav className="hidden items-center gap-7 md:flex">
           {links.slice(0, 2).map((link) => (
-            <Link key={link.href} href={link.href} className="text-xs tracking-[0.18em] uppercase">
+            <Link key={link.href} href={link.href} className="text-xs tracking-[0.18em] uppercase transition hover:text-burgundy">
               {link.label}
             </Link>
           ))}
@@ -29,7 +29,7 @@ export async function Header() {
         </Link>
         <nav className="hidden items-center gap-7 md:flex">
           {links.slice(2).map((link) => (
-            <Link key={link.href} href={link.href} className="text-xs tracking-[0.18em] uppercase">
+            <Link key={link.href} href={link.href} className="text-xs tracking-[0.18em] uppercase transition hover:text-burgundy">
               {link.label}
             </Link>
           ))}

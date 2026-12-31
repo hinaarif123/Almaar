@@ -69,7 +69,7 @@ export default async function ProductPage({
         {reviews.length === 0 ? <p className="mt-4 text-sm text-charcoal/70">No published reviews yet.</p> : (
           <div className="mt-6 space-y-6">
             {reviews.map((review) => (
-              <article key={review.id}>
+              <article key={review.id} className="glass rounded-[1.5rem] p-5">
                 <p className="text-sm text-gold">{"●".repeat(review.rating)}</p>
                 <p className="mt-2 text-sm leading-7">{review.body}</p>
                 <p className="mt-2 text-xs tracking-[0.14em] uppercase">{review.customerName} · {formatDateTime(review.createdAt, settings?.timezone)}</p>
@@ -77,7 +77,9 @@ export default async function ProductPage({
             ))}
           </div>
         )}
-        <ReviewForm productId={product.id} />
+        <div className="glass mt-8 rounded-[1.75rem] p-6">
+          <ReviewForm productId={product.id} />
+        </div>
       </section>
       {related.length > 0 ? (
         <section className="mt-20">

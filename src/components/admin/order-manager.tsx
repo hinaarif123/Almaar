@@ -53,11 +53,11 @@ export function OrderManager({
       <div className="grid gap-4">
         <label className="text-xs tracking-[0.14em] uppercase">
           Tracking number
-          <input className="mt-2 w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm" value={trackingNumber} onChange={(event) => setTrackingNumber(event.target.value)} />
+          <input className="glass-input mt-2 w-full rounded-2xl px-4 py-3 text-sm" value={trackingNumber} onChange={(event) => setTrackingNumber(event.target.value)} />
         </label>
         <label className="text-xs tracking-[0.14em] uppercase">
           Payment status
-          <select className="mt-2 w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm" value={payment} onChange={(event) => setPayment(event.target.value)}>
+          <select className="glass-input mt-2 w-full rounded-2xl px-4 py-3 text-sm" value={payment} onChange={(event) => setPayment(event.target.value)}>
             <option value="unpaid">Unpaid</option>
             <option value="pending_verification">Pending verification</option>
             <option value="paid">Paid</option>

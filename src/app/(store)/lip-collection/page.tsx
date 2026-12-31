@@ -39,7 +39,7 @@ export default async function LipCollectionPage() {
             width={1536}
             height={1024}
             sizes="(max-width: 768px) 100vw, 960px"
-            className="h-auto w-full border border-gold/40"
+            className="glass h-auto w-full rounded-[1.75rem] p-2"
           />
         </figure>
       </section>

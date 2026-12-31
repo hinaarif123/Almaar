@@ -30,7 +30,7 @@ function ShadePicker({
             aria-pressed={shade.id === selectedId}
             disabled={shade.quantity < 1}
             onClick={() => onSelect(shade.id)}
-            className={`flex items-center gap-2 rounded-full border px-2 py-1 pr-3 text-left text-xs disabled:cursor-not-allowed disabled:opacity-40 ${shade.id === selectedId ? "border-burgundy" : "border-line"}`}
+            className={`glass-input flex items-center gap-2 rounded-full px-2 py-1 pr-3 text-left text-xs disabled:cursor-not-allowed disabled:opacity-40 ${shade.id === selectedId ? "border-burgundy" : ""}`}
           >
             <span className="h-7 w-7 rounded-full border border-charcoal/10" style={{ background: shade.shadeHex }} />
             <span>
@@ -78,7 +78,7 @@ export function LipDuoPanel({
   const ready = Boolean(glossShade && linerShade && max > 0);
 
   return (
-    <form action={action} className="border border-line bg-paper p-6 md:p-8">
+    <form action={action} className="glass rounded-[1.75rem] p-6 md:p-8">
       <input type="hidden" name="bundleId" value={bundleId} />
       <input type="hidden" name="glossVariantId" value={glossId} />
       <input type="hidden" name="linerVariantId" value={linerId} />
@@ -93,7 +93,7 @@ export function LipDuoPanel({
       </div>
       <div className="mt-6 flex items-center gap-4">
         <p className="text-xs tracking-[0.18em] uppercase">Quantity</p>
-        <div className="flex items-center border border-line bg-ivory">
+        <div className="glass-input flex items-center rounded-full">
           <button type="button" className="h-10 w-10" onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Decrease quantity">–</button>
           <span className="w-8 text-center text-sm">{quantity}</span>
           <button type="button" className="h-10 w-10" onClick={() => setQuantity((value) => Math.min(max || 1, value + 1))} aria-label="Increase quantity">+</button>

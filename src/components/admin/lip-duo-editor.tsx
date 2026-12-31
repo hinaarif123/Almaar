@@ -24,7 +24,7 @@ export function LipDuoEditor({
 
   return (
     <form
-      className="mt-10 space-y-4 border border-line bg-paper p-5"
+      className="glass mt-10 space-y-4 rounded-[1.35rem] p-5"
       onSubmit={(event) => {
         event.preventDefault();
         start(async () => {

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { mapCommerceError } from "@/lib/errors";
-import { safeAdminPath } from "@/lib/utils";
+import { safeAdminPath, slugify } from "@/lib/utils";
 import {
   adjustmentSchema,
   categoryInputSchema,
@@ -240,23 +240,37 @@ export async function makePrimaryImage(imageId: string, productId: string): Prom
   }
 }
 
-export async function saveCategory(formData: FormData): Promise<void> {
+export async function saveCategory(_state: ActionState, formData: FormData): Promise<ActionState> {
+  const name = String(formData.get("name") ?? "");
+  const rawSlug = String(formData.get("slug") ?? "").trim();
   const parsed = categoryInputSchema.safeParse({
-    name: formData.get("name"),
-    slug: formData.get("slug"),
+    name,
+    slug: slugify(rawSlug || name),
     description: formData.get("description") ?? "",
   });
-  if (!parsed.success) throw new Error(firstIssue(parsed.error));
+  if (!parsed.success) return { ok: false, message: firstIssue(parsed.error) };
   const { supabase } = await requireAdmin();
-  const { error } = await supabase.from("categories").insert({
-    name: parsed.data.name,
-    slug: parsed.data.slug,
-    description: parsed.data.description || null,
-    is_published: true,
-  });
-  if (error) throw new Error(error.message.includes("duplicate") ? "That category URL already exists." : error.message);
-  revalidatePath("/admin/products");
-  revalidatePath("/shop");
+  try {
+    const { error } = await supabase.from("categories").insert({
+      name: parsed.data.name,
+      slug: parsed.data.slug,
+      description: parsed.data.description || null,
+      is_published: true,
+    });
+    if (error) {
+      return {
+        ok: false,
+        message: error.message.includes("duplicate") || error.code === "23505"
+          ? "That category URL already exists."
+          : error.message,
+      };
+    }
+    revalidatePath("/admin/products");
+    revalidatePath("/shop");
+    return { ok: true, message: "Category added." };
+  } catch (error) {
+    return failed(error);
+  }
 }
 
 export async function saveDiscount(input: unknown): Promise<ActionState> {

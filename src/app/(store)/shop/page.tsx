@@ -52,18 +52,18 @@ export default async function ShopPage({
       <p className="text-xs tracking-[0.22em] uppercase">The collection</p>
       <h1 className="mt-2 font-display text-6xl">Shop</h1>
       <p className="mt-3 max-w-xl text-sm leading-7 text-charcoal/70">Prices shown are the lowest shade. Stock is checked again when an order is placed.</p>
-      <form className="mt-6 flex flex-wrap items-end gap-3" action="/shop">
+      <form className="glass mt-6 flex flex-wrap items-end gap-3 rounded-[1.5rem] p-4" action="/shop">
         {category ? <input type="hidden" name="category" value={category} /> : null}
         {query ? <input type="hidden" name="q" value={query} /> : null}
         {sort ? <input type="hidden" name="sort" value={sort} /> : null}
         {availability ? <input type="hidden" name="availability" value={availability} /> : null}
         <label className="text-xs tracking-[0.14em] uppercase">
           Min price
-          <input name="min" defaultValue={read("min")} inputMode="decimal" className="mt-2 block w-32 rounded-full border border-line bg-paper px-4 py-2 text-sm" />
+          <input name="min" defaultValue={read("min")} inputMode="decimal" className="glass-input mt-2 block w-32 rounded-full px-4 py-2 text-sm" />
         </label>
         <label className="text-xs tracking-[0.14em] uppercase">
           Max price
-          <input name="max" defaultValue={read("max")} inputMode="decimal" className="mt-2 block w-32 rounded-full border border-line bg-paper px-4 py-2 text-sm" />
+          <input name="max" defaultValue={read("max")} inputMode="decimal" className="glass-input mt-2 block w-32 rounded-full px-4 py-2 text-sm" />
         </label>
         <button className="h-10 rounded-full border border-burgundy px-4 text-xs tracking-[0.14em] uppercase" type="submit">Filter price</button>
       </form>

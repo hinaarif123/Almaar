@@ -50,7 +50,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
           {message ? <p className="mt-3 text-sm">{message}</p> : null}
         </div>
       </form>
-      <form action={uploadLogo} className="border border-line bg-paper p-4">
+      <form action={uploadLogo} className="glass rounded-[1.35rem] p-4">
         <Label htmlFor="logo">Logo file</Label>
         <input id="logo" name="file" type="file" accept="image/*" className="mt-2 block text-sm" />
         <Button className="mt-3" type="submit" variant="outline">Upload logo</Button>

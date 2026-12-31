@@ -27,7 +27,7 @@ export function CheckoutForm({ quote }: { quote: CartQuote }) {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-      <form action={action} className="space-y-5">
+      <form action={action} className="glass space-y-5 rounded-[1.75rem] p-6">
         <div className="hidden" aria-hidden="true">
           <label htmlFor="company">Company</label>
           <input id="company" name="company" tabIndex={-1} autoComplete="off" />
@@ -68,7 +68,7 @@ export function CheckoutForm({ quote }: { quote: CartQuote }) {
           <legend className="mb-3 text-xs tracking-[0.16em] uppercase">Payment method</legend>
           <div className="grid gap-3">
             {methods.map(([value, label], index) => (
-              <label key={value} className="flex items-start gap-3 border border-line bg-paper px-4 py-3 text-sm">
+              <label key={value} className="glass-input flex items-start gap-3 rounded-2xl px-4 py-3 text-sm">
                 <input type="radio" name="paymentMethod" value={value} defaultChecked={index === 0} className="mt-1" />
                 <span>
                   {label}
@@ -85,7 +85,7 @@ export function CheckoutForm({ quote }: { quote: CartQuote }) {
         {quote.discountError ? <p className="text-sm text-wine">{quote.discountError}</p> : null}
         <PlaceButton disabled={blocked} />
       </form>
-      <aside className="h-fit border border-line bg-paper p-6">
+      <aside className="glass h-fit rounded-[1.75rem] p-6">
         <h2 className="font-display text-3xl">Order summary</h2>
         <ul className="mt-6 space-y-4 text-sm">
           {quote.lines.map((line) => (

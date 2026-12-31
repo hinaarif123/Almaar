@@ -9,7 +9,7 @@ export function LoginForm({ next, error }: { next?: string; error?: string }) {
   const [state, action, pending] = useActionState(signIn, { ok: true, message: "" });
   const [resetState, resetAction, resetPending] = useActionState(requestPasswordReset, { ok: true, message: "" });
   return (
-    <div className="mx-auto max-w-md px-5 py-20">
+    <div className="glass mx-auto my-16 max-w-md rounded-[2rem] px-6 py-10 sm:px-8">
       <p className="text-xs tracking-[0.22em] uppercase">LMAR BEAUTY</p>
       <h1 className="mt-3 font-display text-5xl">Admin sign in</h1>
       <p className="mt-3 text-sm text-charcoal/70">There is no public registration. Admin access is assigned from the server.</p>

@@ -17,7 +17,7 @@ export default function StoryPage() {
         </div>
       </section>
       <div className="mx-auto max-w-3xl px-5 py-16">
-        <div className="space-y-5 text-base leading-8 text-charcoal/85">
+        <div className="glass space-y-5 rounded-[1.75rem] p-6 text-base leading-8 text-charcoal/85 sm:p-8">
           <p>
             لمر is the Pashto word for sun. LMAR takes its name from that word. The sun stands for warmth, light and radiance, and the house wants its colour to hold the same feeling. The inspiration is Pashtun. The beauty is made for women everywhere.
           </p>

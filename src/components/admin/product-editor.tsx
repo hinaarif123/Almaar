@@ -103,7 +103,7 @@ export function ProductEditor({
         </div>
         <div>
           <Label htmlFor="category">Category</Label>
-          <select id="category" className="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm" value={draft.categoryId} onChange={(event) => patch({ categoryId: event.target.value })}>
+          <select id="category" className="glass-input w-full rounded-2xl px-4 py-3 text-sm" value={draft.categoryId} onChange={(event) => patch({ categoryId: event.target.value })}>
             {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
           </select>
         </div>
@@ -136,7 +136,7 @@ export function ProductEditor({
           <Button type="button" variant="outline" size="sm" onClick={() => patch({ variants: [...draft.variants, blankVariant(draft.variants.length + 1)] })}>Add shade</Button>
         </div>
         {draft.variants.map((variant, index) => (
-          <div key={variant.id ?? index} className="grid gap-3 border border-line bg-paper p-4 md:grid-cols-6">
+          <div key={variant.id ?? index} className="glass grid gap-3 rounded-[1.15rem] p-4 md:grid-cols-6">
             <label className="text-xs uppercase md:col-span-2">Shade name
               <Input className="mt-2" value={variant.name} onChange={(event) => updateVariant(index, { name: event.target.value })} />
             </label>

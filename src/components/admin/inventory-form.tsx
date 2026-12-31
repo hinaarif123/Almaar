@@ -9,7 +9,7 @@ export function InventoryForm({ variants }: { variants: Array<{ id: string; labe
   const [message, setMessage] = useState<string | null>(null);
   const [pending, start] = useTransition();
   return (
-    <form className="grid gap-3 border border-line bg-paper p-4 md:grid-cols-[1.4fr_0.6fr_1fr_auto]" onSubmit={(event) => {
+    <form className="glass grid gap-3 rounded-[1.35rem] p-4 md:grid-cols-[1.4fr_0.6fr_1fr_auto]" onSubmit={(event) => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
       start(async () => {
@@ -21,7 +21,7 @@ export function InventoryForm({ variants }: { variants: Array<{ id: string; labe
         setMessage(result.message);
       });
     }}>
-      <select name="variantId" className="rounded-2xl border border-line bg-paper px-3" aria-label="Variant" required>
+      <select name="variantId" className="glass-input rounded-2xl px-3" aria-label="Variant" required>
         {variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.label}</option>)}
       </select>
       <Input name="delta" type="number" required placeholder="+ or -" aria-label="Quantity change" />

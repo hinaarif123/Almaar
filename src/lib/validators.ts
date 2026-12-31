@@ -105,8 +105,8 @@ export const settingsInputSchema = z.object({
 });
 
 export const categoryInputSchema = z.object({
-  name: z.string().trim().min(2).max(80),
-  slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+  name: z.string().trim().min(2, "Enter a category name.").max(80),
+  slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a short URL slug, such as lip-care.").max(80),
   description: optionalText(400),
 });
 

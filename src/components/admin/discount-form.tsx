@@ -24,7 +24,7 @@ export function DiscountManager({ discounts }: { discounts: Discount[] }) {
   const [pending, start] = useTransition();
   return (
     <div className="space-y-8">
-      <form className="grid gap-3 border border-line bg-paper p-4 md:grid-cols-4" onSubmit={(event) => {
+      <form className="glass grid gap-3 rounded-[1.35rem] p-4 md:grid-cols-4" onSubmit={(event) => {
         event.preventDefault();
         const formElement = event.currentTarget;
         const form = new FormData(formElement);
@@ -45,7 +45,7 @@ export function DiscountManager({ discounts }: { discounts: Discount[] }) {
         });
       }}>
         <Input name="code" placeholder="Code" required aria-label="Code" />
-        <select name="discountType" className="rounded-2xl border border-line bg-paper px-3" aria-label="Type"><option value="percentage">Percentage</option><option value="fixed">Fixed amount</option></select>
+        <select name="discountType" className="glass-input rounded-2xl px-3" aria-label="Type"><option value="percentage">Percentage</option><option value="fixed">Fixed amount</option></select>
         <Input name="value" type="number" step="0.01" min="1" placeholder="Value" required aria-label="Value" />
         <Input name="minOrderValue" type="number" min="0" placeholder="Minimum subtotal" aria-label="Minimum subtotal" />
         <Input name="usageLimit" type="number" min="1" placeholder="Usage limit" aria-label="Usage limit" />
